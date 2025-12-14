@@ -305,7 +305,7 @@ The kernel is production-quality. The AI runtime and drivers need to catch up.
 
 ## Links
 
-- [executive-summary]] | [[roadmap|Development Roadmap]]
+- [[executive-summary]] | [[roadmap|Development Roadmap]]
 - [[three-pillars|Three Pillars]]
 - [[index|↑ Back to Index]]
 
