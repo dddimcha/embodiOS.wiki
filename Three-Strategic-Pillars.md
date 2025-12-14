@@ -1,5 +1,3 @@
-# Three Strategic Pillars
-
 > **Strategy:** Three parallel workstreams converging to v1.0  
 > **Completion:** ~40% overall  
 > **Last Updated:** 14 December 2025   
