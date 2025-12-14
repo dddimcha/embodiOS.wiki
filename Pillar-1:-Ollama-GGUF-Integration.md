@@ -171,7 +171,7 @@ void dequantize_q4k(const block_q4_K* blocks, fixed_t* output, int n) {
 
 ### Chapter 2: Transformer Inference
 
-**Goal:** Implement llama.cpp-compatible transformer forward pass
+**Goal:** Implement [[llama.cpp-compatible transformer forward pass|llama.cpp Integration Roadmap]]
 
 **Key Files:**
 
@@ -538,6 +538,7 @@ printk("Performance: %.2f tokens/sec\n", tok_per_sec);
 ## Links
 
 - [[three-pillars|Three Strategic Pillars]]
+- [[llama.cpp-integration|llama.cpp Integration Roadmap]]
 - [[index|↑ Back to Index]]
 
 ---
