@@ -158,8 +158,8 @@ Week 1 tasks detailed above
 
 **Choose your pillar:**
 - Kernel hacker? → Driver Compatibility (see [[three-pillars|Three Strategic Pillars]])
-- AI researcher? → [[ollama-gguf|GGUF Integration]]
-- Performance engineer? → Performance Optimization (see [[three-pillars]])
+- AI researcher? → [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]
+- Performance engineer? → Performance Optimization (see [[three-pillars|Three Strategic Pillars]])
 
 ---
 
