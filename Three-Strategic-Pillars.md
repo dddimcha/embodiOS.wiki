@@ -57,7 +57,7 @@ Each pillar progresses independently, with occasional integration checkpoints.
 
 Load `TinyLlama-1.1B-Q4_K_M.gguf` from disk, generate coherent 50-token response in <1 second.
 
-See [[ollama-gguf]] for implementation details.
+See [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]] for implementation details.
 
 ---
 
@@ -304,7 +304,7 @@ Each pillar continues to evolve:
 
 ## Links
 
-- [[executive-summary|← Executive Summary]] | [[ollama-gguf|Pillar 1: GGUF →]]
+- [[executive-summary|Executive Summary]] | [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]]
 - [[roadmap|Development Roadmap]]
 - [[index|↑ Back to Index]]
 
