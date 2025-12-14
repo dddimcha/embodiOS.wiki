@@ -7,7 +7,7 @@
 
 Three parallel workstreams converging to production:
 
-1. **[[ollama-gguf|Ollama/GGUF Integration]]**
+1. **[[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]**
 2. **[[linux-drivers|Linux Driver Compatibility]]**
 3. **[[performance-architecture|Performance Optimization]]**
 
