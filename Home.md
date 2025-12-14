@@ -1,8 +1,8 @@
 # Pillar 1: Ollama/GGUF Integration
 
-> **Goal:** Run industry-standard AI models (TinyLlama, Phi-2, Mistral-7B) using GGUF format
-> **Current Status:** 30% (POC only)
->  **Last Updated:** 14 December 2025
+> **Goal:** Run industry-standard AI models (TinyLlama, Phi-2, Mistral-7B) using GGUF format  
+> **Current Status:** 30% (POC only)  
+>  **Last Updated:** 14 December 2025  
 
 ---
 
