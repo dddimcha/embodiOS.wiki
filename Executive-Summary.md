@@ -157,9 +157,9 @@ Week 1 tasks detailed above
 ### For Contributors
 
 **Choose your pillar:**
-- Kernel hacker? → Driver Compatibility (see [[three-pillars|Three Strategic Pillars]])
+- Kernel hacker? → Driver Compatibility (see [[linux-drivers|Pillar 2: Linux Driver Compatibility]])
 - AI researcher? → [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]
-- Performance engineer? → Performance Optimization (see [[three-pillars|Three Strategic Pillars]])
+- Performance engineer? → Performance Optimization (see [[performance-architecture|Pillar 3: Performance Optimization]])
 
 ---
 
@@ -181,7 +181,7 @@ What started as "that's crazy" is now a production roadmap.
 
 ## Links
 
-- [[current-state|Current State Analysis]] | [[three pillars|Three Strategic Pillars]]
+- [[current-state|Current State Analysis]] | [[three-pillars|Three Strategic Pillars]]
 - [[roadmap|Development Roadmap]]
 - [[index|↑ Back to Index]]
 
