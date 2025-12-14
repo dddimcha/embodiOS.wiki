@@ -304,7 +304,7 @@ Each pillar continues to evolve:
 
 ## Links
 
-- [[executive-summary|Executive Summary]] | [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]]
+- [[executive-summary|Executive Summary]] | [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]
 - [[roadmap|Development Roadmap]]
 - [[index|↑ Back to Index]]
 
