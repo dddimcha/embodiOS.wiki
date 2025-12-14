@@ -104,7 +104,7 @@ Month 5-6: Performance & Polish
 └─ Milestone: 85+ tok/s, production ISO
 ```
 
-See [[roadmap]] for detailed breakdown.
+See [[roadmap|Development Roadmap]] for detailed breakdown.
 
 ---
 
