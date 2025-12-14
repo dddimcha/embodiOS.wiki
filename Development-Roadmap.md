@@ -255,8 +255,8 @@ Chapter 3:
 
 ## Links
 
-- [[executive-summary|← Executive Summary]]
-- [[three-pillars|Three Pillars]]
+- [[executive-summary|Executive Summary]]
+- [[three-pillars|Three Strategic Pillars]]
 - [[index|↑ Back to Index]]
 
 ---
