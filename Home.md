@@ -1,316 +1,548 @@
-# Current State Analysis
+# Pillar 1: Ollama/GGUF Integration
 
-> **Status:** 40% complete after 5 months  
-> **Last Updated:** 14 December 2025
-
----
-
-## What's Done (40%)
-
-### Kernel Foundation (80% complete)
-
-**Memory Management:**
-- ✅ Physical Memory Manager (PMM)
-- ✅ Virtual Memory Manager (VMM) with identity mapping
-- ✅ Slab allocator for kernel objects
-- ✅ 256 MB dedicated AI heap allocator
-- ✅ Page-aligned allocations for model weights
-
-**Boot & Architecture:**
-- ✅ x86_64 multiboot2 boot process
-- ✅ ARM64 boot process
-- ✅ GRUB integration
-- ✅ Early initialization routines
-- ✅ Basic interrupt handling
-
-**Console I/O:**
-- ✅ VGA text mode (x86_64)
-- ✅ UART support (ARM64)
-- ✅ Basic printf implementation
-- ✅ Kernel panic handler with backtrace
-
-**Task Management:**
-- ✅ Basic cooperative scheduler
-- ✅ Task structure and context switching
-- ✅ Simple task creation/destruction
-
-**AI Runtime (POC only):**
-- ✅ Model loading framework
-- ✅ Basic inference pipeline structure
-- ✅ TinyStories-15M integration (proof-of-concept)
-- ✅ Command processor with AI commands
-
-**Build System:**
-- ✅ Multi-architecture Makefile
-- ✅ CI/CD pipeline (.github/workflows/)
-- ✅ Docker build support
-- ✅ QEMU testing infrastructure
+> **Goal:** Run industry-standard AI models (TinyLlama, Phi-2, Mistral-7B) using GGUF format
+> **Current Status:** 30% (POC only)
+>  **Last Updated:** 14 December 2025
 
 ---
 
-## What's Missing (60%)
+## Why GGUF?
 
-### Critical Gaps
+**GGUF (GPT-Generated Unified Format)** is the industry standard for quantized LLMs:
 
-**1. Real AI Inference (HIGH priority)**
+- Used by **Ollama**, **llama.cpp**, **GPT4All**
+- Self-contained (model weights + tokenizer + metadata in one file)
+- Supports multiple quantization types (Q4_K, Q5_K, Q6_K, Q8_0)
+- Well-documented with reference implementations
 
-Current state:
-- TinyStories-15M is POC only, not functional for production
-- No real transformer implementation
-- No proper tokenizer (BPE/SentencePiece)
-- No KV cache (recalculates everything)
-- No GGUF format support
+**Alternative considered:** ONNX Runtime
+- ✅ More general (supports any model architecture)
+- ❌ Larger binary size (~50 MB)
+- ❌ Designed for userspace (hard to port to kernel)
+- ❌ Overkill for our needs (we only need transformers)
 
-What's needed:
-- Complete GGUF parser with all quantization types
-- llama.cpp-compatible transformer inference
-- Proper BPE tokenizer from GGUF metadata
-- KV cache implementation
-- Multi-model support (load/unload/switch)
-
-**2. Device Drivers (CRITICAL)**
-
-Current state:
-- `drivers/` directory is empty
-- No NVMe driver (can't load models from disk)
-- No network driver (can't download models)
-- No PCI enumeration
-- No DMA subsystem
-
-What's needed:
-- PCI bus enumeration and configuration
-- DMA infrastructure (IOMMU, scatter-gather)
-- VirtIO drivers (net, block) for QEMU
-- Intel e1000e NIC driver
-- NVMe driver for SSD access
-
-**3. Performance Optimizations**
-
-Current bottlenecks:
-- SSE/AVX disabled on x86_64 (Makefile: `-mno-sse`)
-- No SIMD matrix operations
-- No KV cache (50% performance loss)
-- Embeddings recalculated every time
-- No quantization optimizations
-
-Impact:
-- Current: ~17 tokens/sec (TinyStories POC)
-- Target: 85+ tokens/sec (llama.cpp parity)
-- **Gap: 5x performance needed**
-
-**4. System Services**
-
-Missing:
-- No preemptive scheduling (only cooperative)
-- No SMP/multi-core support
-- No power management
-- No event system
-- No IPC mechanisms
-- No GDB stub for debugging
-
-**5. File System & Storage**
-
-Missing:
-- No VFS layer
-- No file system drivers (ext4, FAT32)
-- No RAM disk support
-- Can't load models from disk
+**Why GGUF wins:**
+- Minimal dependencies
+- Kernel-friendly (fixed-point arithmetic)
+- Community momentum (new models released daily)
 
 ---
 
-## Performance Baseline
+## GGUF File Format
 
-### Current Measurements (TinyStories POC)
+### Structure
 
-| Metric | EMBODIOS v0.3 | llama.c | Status |
-|--------|---------------|---------|--------|
-| **Memory** | 120 MB | 160 MB | ✅ 25% better |
-| **Latency jitter** | ±0.5ms | ±5-10ms | ✅ 10x better |
-| **Boot time** | <1 sec | N/A | ✅ Instant |
-| **Inference speed** | ~17 tok/s | 83-86 tok/s | ❌ 5x slower |
-
-**Why memory is better:**
-- No OS overhead (no kernel/userspace boundary)
-- Identity-mapped memory (no double buffering)
-- Custom AI heap allocator
-
-**Why latency is better:**
-- No syscalls or context switches
-- No scheduler preemption
-- Direct hardware access
-
-**Why speed is worse:**
-- SSE/SIMD disabled
-- No KV cache
-- Recalculating embeddings
-- POC implementation, not optimized
-
----
-
-## Code Statistics
-
-**Kernel Code:**
 ```
-Language      Files    Blank    Comment    Code
-────────────────────────────────────────────────
-C              33      2184      1456      8661
-Assembly        4       156        89       543
-C Header       24       784       612      2156
-Make            2        89        45       312
-────────────────────────────────────────────────
-Total          63      3213      2202     11672
+GGUF File:
+┌────────────────────┐
+│ Header (32 bytes)  │ - Magic number, version, metadata count
+├────────────────────┤
+│ Metadata           │ - Key-value pairs (architecture, layers, etc.)
+├────────────────────┤
+│ Tensor Info        │ - Offsets, shapes, quantization types
+├────────────────────┤
+│ Weights Data       │ - Quantized tensor data
+└────────────────────┘
 ```
 
-**AI Runtime:**
-- `ai/` directory: 33 files, 8,661 LOC
-- But: TinyStories integration is POC only
-- Real implementation needed: ~15,000 LOC estimated
+### Metadata Keys (Examples)
 
-**Drivers:**
-- `drivers/` directory: **EMPTY**
-- Estimated needed: ~8,000 LOC
+```yaml
+general.architecture: "llama"
+general.name: "TinyLlama-1.1B-Chat-v1.0"
+llama.context_length: 2048
+llama.embedding_length: 2048
+llama.block_count: 22
+llama.attention.head_count: 32
+llama.attention.head_count_kv: 4  # GQA
+tokenizer.ggml.model: "gpt2"
+tokenizer.ggml.tokens: [...1000 tokens...]
+tokenizer.ggml.scores: [...1000 scores...]
+```
 
-**Total completion:** ~40% (infrastructure done, features missing)
+### Quantization Types
 
----
-
-## Architecture Strengths
-
-**What's Working Well:**
-
-1. **Memory Architecture**
-   - Clean separation: PMM → VMM → Slab → Heap
-   - 256 MB AI heap with page-aligned allocations
-   - Identity mapping enables zero-copy DMA
-
-2. **Boot Process**
-   - Multiboot2 compliant
-   - Works with GRUB out of the box
-   - Fast boot (<1 second to kernel_main)
-
-3. **Multi-Architecture**
-   - x86_64 and ARM64 support
-   - Clean HAL abstraction
-   - Conditional compilation working
-
-4. **Build System**
-   - Clean Makefile structure
-   - CI/CD with matrix builds
-   - Docker support for reproducible builds
+| Type | Bits/Weight | Memory | Accuracy | Priority |
+|------|------------|--------|----------|----------|
+| **Q4_K_M** | 4.5 | Low | Good | ✅ Start here |
+| **Q5_K_M** | 5.5 | Medium | Better | Chapter 2 |
+| **Q6_K** | 6.5 | High | Best | Chapter 2 |
+| **Q8_0** | 8.5 | Highest | Near-FP16 | Chapter 3 |
+| Q4_0 | 4.5 | Low | OK | Legacy |
+| Q5_0 | 5.5 | Medium | OK | Legacy |
 
 ---
 
-## Architecture Weaknesses
+## Implementation Phases
 
-**What Needs Rework:**
+### Chapter 1: GGUF Parser
 
-1. **Interrupt System (Incomplete)**
-   - Basic IDT setup, but not complete
-   - No exception handlers
-   - No GIC support for ARM64
-   - Timer interrupt only
+**Goal:** Parse GGUF files and extract metadata + weights
 
-2. **Task Scheduler (Too Basic)**
-   - Cooperative only (no preemption)
-   - No priority levels
-   - No SMP support
-   - Good for POC, not production
+**Key Files to Create:**
+```
+kernel/gguf/
+├── gguf_parser.c       - Main parser logic
+├── gguf_metadata.c     - Metadata extraction
+├── gguf_tensors.c      - Tensor loading
+└── gguf_quant.c        - Quantization helpers
 
-3. **AI Runtime (POC Quality)**
-   - TinyStories hardcoded
-   - No real tokenizer
-   - No GGUF support
-   - Needs complete rewrite
+kernel/include/embodios/
+└── gguf.h              - Public API
+```
+
+**Core API:**
+
+```c
+// gguf.h
+struct gguf_context {
+    void* data;              // Memory-mapped file
+    size_t size;
+    struct gguf_header* header;
+    struct gguf_kv* metadata;
+    struct gguf_tensor_info* tensors;
+};
+
+// Load GGUF from memory
+struct gguf_context* gguf_load(void* data, size_t size);
+
+// Extract metadata
+const char* gguf_get_string(struct gguf_context* ctx, const char* key);
+int gguf_get_int(struct gguf_context* ctx, const char* key);
+
+// Load tensors
+void* gguf_get_tensor_data(struct gguf_context* ctx, const char* name);
+```
+
+**Example Usage:**
+
+```c
+// Load model file into memory (from initrd or NVMe)
+void* model_data = load_file("/models/tinyllama-q4km.gguf");
+size_t model_size = get_file_size("/models/tinyllama-q4km.gguf");
+
+// Parse GGUF
+struct gguf_context* ctx = gguf_load(model_data, model_size);
+
+// Extract hyperparameters
+int n_layers = gguf_get_int(ctx, "llama.block_count");
+int n_heads = gguf_get_int(ctx, "llama.attention.head_count");
+int embed_dim = gguf_get_int(ctx, "llama.embedding_length");
+
+// Load tokenizer
+const char* tokens = gguf_get_array(ctx, "tokenizer.ggml.tokens");
+int vocab_size = gguf_get_int(ctx, "tokenizer.ggml.vocab_size");
+```
+
+**Quantization Parsing:**
+
+```c
+// Q4_K block structure (from llama.cpp)
+typedef struct {
+    uint8_t scales[QK_K/16];  // 16 scales
+    uint8_t mins[QK_K/16];    // 16 minimums
+    uint8_t qs[QK_K/2];       // 4-bit quantized values
+    float d;                   // Delta (scale factor)
+    float dmin;                // Min scale factor
+} block_q4_K;
+
+// Dequantize Q4_K to fixed-point
+void dequantize_q4k(const block_q4_K* blocks, fixed_t* output, int n) {
+    for (int i = 0; i < n / QK_K; i++) {
+        const block_q4_K* b = &blocks[i];
+        float d = b->d;
+
+        for (int j = 0; j < QK_K; j++) {
+            int scale_idx = j / 16;
+            uint8_t scale = b->scales[scale_idx];
+            uint8_t q = (b->qs[j/2] >> ((j%2)*4)) & 0xF;
+
+            float val = (q - 8) * scale * d;
+            output[i*QK_K + j] = float_to_fixed(val);
+        }
+    }
+}
+```
+
+**Deliverables:**
+- ✅ Parse GGUF header and metadata
+- ✅ Extract all hyperparameters
+- ✅ Load tokenizer vocabulary
+- ✅ Dequantize Q4_K_M blocks
 
 ---
 
-## Risk Assessment
+### Chapter 2: Transformer Inference
 
-| Risk | Severity | Mitigation |
-|------|----------|------------|
-| **Driver complexity** | HIGH | Start with VirtIO (simplest), use Linux compat layer |
-| **Performance below target** | MEDIUM | Profile early, optimize incrementally |
-| **Real hardware incompatibility** | MEDIUM | Test on multiple platforms (QEMU, Intel NUC, RPi) |
-| **GGUF parsing errors** | LOW | Well-documented format, reference implementations exist |
-| **Timeline slip** | MEDIUM | Parallel workstreams, weekly checkpoints |
+**Goal:** Implement llama.cpp-compatible transformer forward pass
+
+**Key Files:**
+
+```
+kernel/ai/
+├── transformer.c       - Main forward pass
+├── attention.c         - Multi-head attention
+├── ffn.c              - Feed-forward network
+├── rmsnorm.c          - RMS normalization
+└── kv_cache.c         - Key-value cache
+
+kernel/ai/ops/
+├── matmul.c           - Matrix multiplication
+├── rope.c             - Rotary positional encoding
+├── softmax.c          - Softmax (with exp lookup)
+└── silu.c             - SiLU activation
+```
+
+**Transformer Architecture (Llama):**
+
+```
+Input tokens → Embedding → [N Layers] → RMSNorm → Output logits
+                              │
+                              ├─ RMSNorm
+                              ├─ Attention (Q, K, V + RoPE)
+                              ├─ Residual
+                              ├─ RMSNorm
+                              ├─ FFN (SwiGLU)
+                              └─ Residual
+```
+
+**Core Forward Pass:**
+
+```c
+// transformer.c
+void llama_forward(
+    struct llama_model* model,
+    int* tokens,
+    int n_tokens,
+    fixed_t* logits
+) {
+    // 1. Embedding lookup
+    fixed_t* x = model->embeddings + tokens[0] * model->embed_dim;
+
+    // 2. Process each layer
+    for (int layer = 0; layer < model->n_layers; layer++) {
+        // Pre-attention RMSNorm
+        rmsnorm(x, model->layers[layer].attn_norm, model->embed_dim);
+
+        // Self-attention
+        attention(
+            x,  // input
+            model->layers[layer].wq,  // query weights
+            model->layers[layer].wk,  // key weights
+            model->layers[layer].wv,  // value weights
+            model->layers[layer].wo,  // output weights
+            &model->kv_cache[layer],  // cache
+            n_tokens
+        );
+
+        // Residual connection
+        add_residual(x, x_orig, model->embed_dim);
+
+        // Pre-FFN RMSNorm
+        rmsnorm(x, model->layers[layer].ffn_norm, model->embed_dim);
+
+        // Feed-forward network
+        ffn_swiglu(
+            x,
+            model->layers[layer].w1,
+            model->layers[layer].w2,
+            model->layers[layer].w3,
+            model->embed_dim,
+            model->ffn_dim
+        );
+
+        // Residual
+        add_residual(x, x_orig, model->embed_dim);
+    }
+
+    // 3. Final RMSNorm
+    rmsnorm(x, model->output_norm, model->embed_dim);
+
+    // 4. Output projection
+    matmul(x, model->output_weight, logits, model->embed_dim, model->vocab_size);
+}
+```
+
+**Attention Mechanism:**
+
+```c
+void attention(
+    fixed_t* x,            // Input [embed_dim]
+    fixed_t* wq,           // Query weights [embed_dim x embed_dim]
+    fixed_t* wk,           // Key weights
+    fixed_t* wv,           // Value weights
+    fixed_t* wo,           // Output weights
+    struct kv_cache* cache,
+    int pos
+) {
+    int head_dim = embed_dim / n_heads;
+
+    // Compute Q, K, V
+    matmul(x, wq, q, embed_dim, embed_dim);  // Q = x @ wq
+    matmul(x, wk, k, embed_dim, embed_dim);  // K = x @ wk
+    matmul(x, wv, v, embed_dim, embed_dim);  // V = x @ wv
+
+    // Apply RoPE (rotary positional encoding)
+    rope(q, pos, head_dim, n_heads);
+    rope(k, pos, head_dim, n_heads);
+
+    // Cache K, V for next tokens
+    cache_kv(cache, k, v, pos);
+
+    // Compute attention scores
+    for (int h = 0; h < n_heads; h++) {
+        // attn = Q @ K^T / sqrt(head_dim)
+        matmul(q + h*head_dim, cache->k, scores, head_dim, pos+1);
+        scale(scores, 1.0f / sqrtf(head_dim), pos+1);
+        softmax(scores, pos+1);
+
+        // out = attn @ V
+        matmul(scores, cache->v, out + h*head_dim, pos+1, head_dim);
+    }
+
+    // Output projection
+    matmul(out, wo, x, embed_dim, embed_dim);
+}
+```
+
+**Deliverables:**
+- ✅ Complete transformer forward pass
+- ✅ Multi-head attention with GQA support
+- ✅ RoPE positional encoding
+- ✅ SwiGLU feed-forward network
+- ✅ Fixed-point arithmetic throughout
 
 ---
 
-## Testing Status
+### Chapter 3: Multi-Model Support
 
-**What's Tested:**
-- ✅ Boot process (QEMU x86_64, QEMU ARM64)
-- ✅ Memory allocation (PMM, VMM, slab, heap)
-- ✅ Basic console output
-- ✅ TinyStories POC inference
-- ✅ Real hardware boot
+**Goal:** Load, switch, and unload multiple models dynamically
 
-**What's NOT Tested:**
-- ❌ Network functionality
-- ❌ Storage I/O
-- ❌ Multi-model loading
-- ❌ Stress testing
-- ❌ Performance benchmarks
+**Model Registry:**
+
+```c
+// model_registry.c
+struct model_entry {
+    char name[64];
+    struct llama_model* model;
+    struct gguf_context* gguf;
+    bool loaded;
+    size_t memory_usage;
+};
+
+static struct model_entry models[MAX_MODELS];
+static int active_model_idx = -1;
+
+// Load model from file
+int model_load(const char* name, const char* path) {
+    int idx = find_free_slot();
+
+    void* data = load_file(path);
+    models[idx].gguf = gguf_load(data, get_file_size(path));
+    models[idx].model = create_llama_model(models[idx].gguf);
+    models[idx].loaded = true;
+
+    strncpy(models[idx].name, name, 64);
+    return idx;
+}
+
+// Switch active model
+void model_activate(int idx) {
+    active_model_idx = idx;
+}
+
+// Unload model (free memory)
+void model_unload(int idx) {
+    if (models[idx].loaded) {
+        free_llama_model(models[idx].model);
+        gguf_free(models[idx].gguf);
+        models[idx].loaded = false;
+    }
+}
+```
+
+**Usage:**
+
+```bash
+# Load multiple models
+model load tinyllama /models/tinyllama-q4km.gguf
+model load phi2 /models/phi-2-q4km.gguf
+
+# Switch between them
+model use tinyllama
+ai Once upon a time...
+
+model use phi2
+ai Explain quantum physics...
+
+# Unload to free memory
+model unload tinyllama
+```
+
+**Deliverables:**
+- ✅ Model registry (up to 8 models)
+- ✅ Dynamic loading/unloading
+- ✅ Model switching
+- ✅ Memory accounting
 
 ---
 
-## Dependencies & Tools
+### Chapter 4: BPE Tokenizer
 
-**Current Dependencies:**
-- GRUB 2.x (bootloader)
-- QEMU (testing)
-- GCC/Clang (compilation)
-- NASM (assembly)
+**Goal:** Implement proper BPE tokenizer from GGUF metadata
 
-**Planned Dependencies:**
-- llama.cpp (reference for transformer)
-- GGUF specification
-- Linux driver sources (for compat layer)
-- TVM or ONNX Runtime (optional)
+**Current State:** Hardcoded fallback tokenizer (POC only)
+
+**Target:** Extract BPE merges from GGUF, implement proper encoding
+
+**Key Files:**
+
+```
+kernel/ai/tokenizer/
+├── bpe.c              - Byte-pair encoding
+├── vocab.c            - Vocabulary management
+└── unicode.c          - UTF-8 handling
+```
+
+**BPE Algorithm:**
+
+```c
+// Encode string to tokens using BPE
+int bpe_encode(const char* text, int* tokens, int max_tokens) {
+    // 1. Convert UTF-8 to bytes
+    uint8_t* bytes = utf8_to_bytes(text);
+    int n_bytes = strlen(text);
+
+    // 2. Apply BPE merges
+    while (true) {
+        // Find highest-priority merge
+        int best_pair = find_best_merge(bytes, n_bytes);
+        if (best_pair == -1) break;
+
+        // Merge the pair
+        bytes = merge_pair(bytes, best_pair);
+        n_bytes--;
+    }
+
+    // 3. Map bytes to token IDs
+    for (int i = 0; i < n_bytes; i++) {
+        tokens[i] = vocab_lookup(bytes[i]);
+    }
+
+    return n_bytes;
+}
+```
+
+**Deliverables:**
+- ✅ BPE encoding from GGUF vocabulary
+- ✅ UTF-8 handling
+- ✅ Special tokens (<s>, </s>, <|endoftext|>)
 
 ---
 
-## Next Immediate Steps
+## Performance Targets
 
-**Step 1 (Foundation):**
-1. GGUF parser enhancement (metadata extraction)
-2. Linux compatibility headers (types, slab, printk)
-3. Quick win: pre-compute embedding table
+**Current (TinyStories POC):** ~17 tokens/sec
+**Target (GGUF v1.0):** 85+ tokens/sec
 
-**Step 2 (Core Runtime):**
-1. Transformer inference engine
-2. BPE tokenizer implementation
-3. Enable SSE2 on x86_64
+**Expected Improvements:**
 
-**Step 3 (Drivers Start):**
-1. PCI enumeration
-2. DMA subsystem basics
-3. VirtIO net driver skeleton
+| Optimization | Speedup | Status |
+|--------------|---------|--------|
+| KV cache | 2x | Chapter 1 |
+| SIMD matmul | 4x | Chapter 2 |
+| Quantization kernels | 1.5x | Chapter 3 |
+| **Total** | **12x** | |
 
-See [[executive-summary]] for Step 1 tasks.
+From 17 → **204 tokens/sec** (theoretical max)
+Conservative target: **85 tokens/sec**
 
 ---
 
-## Conclusion
+## Testing Strategy
 
-**TL;DR:**
-- ✅ **Kernel foundation is solid** (80% done)
-- ❌ **AI runtime is POC only** (30% done)
-- ❌ **Drivers don't exist** (0% done)
-- ⚠️ **Performance needs 5x improvement**
+### Unit Tests
 
-**We have a great foundation. Now we need to build the house.**
+```bash
+# Test GGUF parser
+./test_gguf_parser tinyllama-q4km.gguf
 
-The kernel is production-quality. The AI runtime and drivers need to catch up.
+# Test tokenizer
+echo "Hello world" | ./test_tokenizer tinyllama-q4km.gguf
+
+# Test single layer forward pass
+./test_layer tinyllama-q4km.gguf layer=0
+```
+
+### Integration Tests
+
+```bash
+# Load model and generate
+ai load /models/tinyllama-q4km.gguf
+ai infer "Once upon a time"
+
+# Compare with llama.cpp
+./compare_with_llamacpp.sh tinyllama-q4km.gguf "Once upon a time"
+```
+
+### Benchmarks
+
+```c
+// Measure tokens/sec
+int n_tokens = 100;
+uint64_t start = get_timestamp_ms();
+for (int i = 0; i < n_tokens; i++) {
+    sample_next_token(model, tokens, i);
+}
+uint64_t end = get_timestamp_ms();
+
+float tok_per_sec = n_tokens * 1000.0f / (end - start);
+printk("Performance: %.2f tokens/sec\n", tok_per_sec);
+```
+
+---
+
+## Target Models
+
+### v1.0 (Must-have)
+
+- **TinyLlama-1.1B** (Q4_K_M) - 700 MB
+  - Why: Small, fast, good for testing
+  - Context: 2048 tokens
+  - Use case: Chat, basic QA
+
+### v1.1 (Nice-to-have)
+
+- **Phi-2-2.7B** (Q4_K_M) - 1.6 GB
+  - Why: Better quality than TinyLlama
+  - Context: 2048 tokens
+  - Use case: Coding, reasoning
+
+- **Mistral-7B** (Q4_K_M) - 4.1 GB
+  - Why: Production-quality
+  - Context: 8192 tokens (long!)
+  - Use case: Complex tasks
+
+---
+
+## Success Criteria
+
+**v1.0 complete when:**
+
+1. ✅ Load TinyLlama-1.1B Q4_K_M from disk
+2. ✅ Generate 50 coherent tokens
+3. ✅ Tokenizer matches llama.cpp output
+4. ✅ Achieves 85+ tokens/sec
+5. ✅ Can switch between models
+6. ✅ Memory usage <150 MB
 
 ---
 
 ## Links
 
-- [[executive-summary|← Executive Summary]] | [[roadmap|Development Roadmap →]]
-- [[three-pillars|Three Pillars]]
+- [[three-pillars|← Three Pillars]]
 - [[index|↑ Back to Index]]
 
 ---
 
-#embodios #current-state #status #analysis
+#embodios #gguf #ollama #llama #ai-runtime #transformer #pillar-1
