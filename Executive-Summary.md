@@ -1,5 +1,3 @@
-# Executive Summary
-
 > **Timeline:** 6 months to production v1.0  
 > **Current Status:** 40% complete after 5 months  
 > **Target:** Run industry-standard LLMs on bare metal  
