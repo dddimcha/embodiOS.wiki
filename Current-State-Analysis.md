@@ -285,7 +285,7 @@ Total          63      3213      2202     11672
 2. DMA subsystem basics
 3. VirtIO net driver skeleton
 
-See [[executive-summary]] and [[roadmap]] for detailed implementation plan.
+See [[executive-summary]] and [[roadmap|Development Roadmap]] for detailed implementation plan.
 
 ---
 
