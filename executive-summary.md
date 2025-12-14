@@ -183,7 +183,7 @@ What started as "that's crazy" is now a production roadmap.
 
 ## Links
 
-- [[current-state|← Current State]] | [[three-pillars|Three Pillars →]]
+- [[current-state|← Current State]] | [[three pillars|three pillars]]
 - [[roadmap|Development Roadmap]]
 - [[index|↑ Back to Index]]
 
