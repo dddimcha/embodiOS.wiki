@@ -1,8 +1,6 @@
-# Development Roadmap
-
 > **Timeline:** 6 months to v1.0   
 > **Current Phase:** Foundation  
-
+>  **Last Updated:** 14 December 2025  
 ---
 
 ## Overview
