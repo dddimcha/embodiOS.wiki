@@ -540,7 +540,7 @@ printk("Performance: %.2f tokens/sec\n", tok_per_sec);
 
 ## Links
 
-- [[three-pillars|← Three Pillars]]
+- [[three-pillars|← three-pillars]]
 - [[index|↑ Back to Index]]
 
 ---
