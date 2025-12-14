@@ -3,7 +3,6 @@
 >  **Last Updated:** 14 December 2025  
 
 ---
-
 ## Why GGUF?
 
 **GGUF (GPT-Generated Unified Format)** is the industry standard for quantized LLMs:
