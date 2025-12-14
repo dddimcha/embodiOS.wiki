@@ -137,13 +137,13 @@ Performance targets detailed above.
 2. Performance below target → Mitigation: Profile early, optimize incrementally
 3. Real hardware incompatibility → Mitigation: Test on multiple platforms
 
-**Checkpoints (every 4 weeks):**
-- Week 4: GGUF loads, PCI enumerated
-- Week 8: Text generation, VirtIO working
-- Week 12: Multi-model, e1000e pings
-- Week 16: NVMe reads, 50+ tok/s
-- Week 20: 85+ tok/s, boots on hardware
-- Week 24: Production ISO, docs complete
+**Checkpoints :**
+- Step 1: GGUF loads, PCI enumerated
+- Step 2: Text generation, VirtIO working
+- Step 3: Multi-model, e1000e pings
+- Step 4: NVMe reads, 50+ tok/s
+- Step 5: 85+ tok/s, boots on hardware
+- Step 6: Production ISO, docs complete
 
 ---
 
