@@ -9,9 +9,9 @@
 
 Three parallel workstreams converging to production:
 
-1. **[[ollama-gguf|Ollama/GGUF Integration]]** (3-4 months)
-2. **[[linux-drivers|Linux Driver Compatibility]]** (4-5 months)
-3. **[[performance-architecture|Performance Optimization]]** (continuous)
+1. **[[ollama-gguf|Ollama/GGUF Integration]]**
+2. **[[linux-drivers|Linux Driver Compatibility]]**
+3. **[[performance-architecture|Performance Optimization]]**
 
 ---
 
