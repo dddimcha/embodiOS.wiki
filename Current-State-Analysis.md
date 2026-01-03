@@ -285,7 +285,7 @@ Total          63      3213      2202     11672
 2. DMA subsystem basics
 3. VirtIO net driver skeleton
 
-See [[executive-summary]] and [[roadmap|Development Roadmap]] for detailed implementation plan.
+See [[Executive-Summary]] and [[Development-Roadmap|Development Roadmap]] for detailed implementation plan.
 
 ---
 
@@ -305,9 +305,9 @@ The kernel is production-quality. The AI runtime and drivers need to catch up.
 
 ## Links
 
-- [[executive-summary]] | [[roadmap|Development Roadmap]]
-- [[three-pillars|Three Strategic Pillars]]
-- [[index|↑ Back to Index]]
+- [[Executive-Summary]] | [[Development-Roadmap|Development Roadmap]]
+- [[Three-Strategic-Pillars|Three Strategic Pillars]]
+- [[Home|↑ Back to Index]]
 
 ---
 

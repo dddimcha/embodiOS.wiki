@@ -38,7 +38,7 @@ EMBODIOS is the world's first **bare-metal AI operating system** - where the AI 
 4. **SSE disabled on x86** - SIMD turned off (Makefile: `-mno-sse`)
 5. **No KV cache** - Recalculates everything (50% perf loss)
 
-See [[current-state]] for details.
+See [[Current-State-Analysis]] for details.
 
 ---
 
@@ -46,7 +46,7 @@ See [[current-state]] for details.
 
 We reach v1.0 through three parallel workstreams:
 
-### [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]] (3-4 months)
+### [[Pillar-1:-Ollama-GGUF-Integration|Pillar 1: Ollama/GGUF Integration]] (3-4 months)
 
 **Goal:** Run TinyLlama, Phi-2, Mistral-7B using industry-standard GGUF format.
 
@@ -58,7 +58,7 @@ We reach v1.0 through three parallel workstreams:
 
 **Success metric:** Load TinyLlama-1.1B Q4_K_M, generate coherent text
 
-### [[linux-drivers|Pillar 2: Linux Driver Compatibility]] (4-5 months)
+### [[Pillar-2:-Linux-Driver-Compatibility|Pillar 2: Linux Driver Compatibility]] (4-5 months)
 
 **Goal:** Run unmodified Linux drivers without rewriting.
 
@@ -73,7 +73,7 @@ We reach v1.0 through three parallel workstreams:
 
 **Success metric:** Ping host from EMBODIOS, read model from NVMe
 
-### [[performance-architecture|Pillar 3: Performance Optimization]] (Continuous)
+### [[Pillar-3:-Performance-Optimization|Pillar 3: Performance Optimization]] (Continuous)
 
 **Goal:** 85+ tokens/sec inference (match/exceed llama.cpp)
 
@@ -104,7 +104,7 @@ Month 5-6: Performance & Polish
 └─ Milestone: 85+ tok/s, production ISO
 ```
 
-See [[roadmap|Development Roadmap]] for detailed breakdown.
+See [[Development-Roadmap|Development Roadmap]] for detailed breakdown.
 
 ---
 
@@ -157,9 +157,9 @@ Week 1 tasks detailed above
 ### For Contributors
 
 **Choose your pillar:**
-- Kernel hacker? → Driver Compatibility (see [[linux-drivers|Pillar 2: Linux Driver Compatibility]])
-- AI researcher? → [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]
-- Performance engineer? → Performance Optimization (see [[performance-architecture|Pillar 3: Performance Optimization]])
+- Kernel hacker? → Driver Compatibility (see [[Pillar-2:-Linux-Driver-Compatibility|Pillar 2: Linux Driver Compatibility]])
+- AI researcher? → [[Pillar-1:-Ollama-GGUF-Integration|Pillar 1: Ollama/GGUF Integration]]
+- Performance engineer? → Performance Optimization (see [[Pillar-3:-Performance-Optimization|Pillar 3: Performance Optimization]])
 
 ---
 
@@ -181,9 +181,9 @@ What started as "that's crazy" is now a production roadmap.
 
 ## Links
 
-- [[current-state|Current State Analysis]] | [[three-pillars|Three Strategic Pillars]]
-- [[roadmap|Development Roadmap]]
-- [[index|↑ Back to Index]]
+- [[Current-State-Analysis|Current State Analysis]] | [[Three-Strategic-Pillars|Three Strategic Pillars]]
+- [[Development-Roadmap|Development Roadmap]]
+- [[Home|↑ Back to Index]]
 
 ---
 

@@ -8,9 +8,9 @@
 
 EMBODIOS reaches production through three independent but coordinated pillars:
 
-1. **[[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]** - Industry-standard AI models
-2. **[[linux-drivers|Pillar 2: Linux Driver Compatibility]]** - Hardware without rewrites
-3. **[[performance-architecture|Pillar 3: Performance Optimization]]** - 85+ tokens/sec target
+1. **[[Pillar-1:-Ollama-GGUF-Integration|Pillar 1: Ollama/GGUF Integration]]** - Industry-standard AI models
+2. **[[Pillar-2:-Linux-Driver-Compatibility|Pillar 2: Linux Driver Compatibility]]** - Hardware without rewrites
+3. **[[Pillar-3:-Performance-Optimization|Pillar 3: Performance Optimization]]** - 85+ tokens/sec target
 
 Each pillar progresses independently, with occasional integration checkpoints.
 
@@ -65,7 +65,7 @@ Each pillar progresses independently, with occasional integration checkpoints.
 
 Load `TinyLlama-1.1B-Q4_K_M.gguf` from disk, generate coherent 50-token response in <1 second.
 
-See [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]] for implementation details.
+See [[Pillar-1:-Ollama-GGUF-Integration|Pillar 1: Ollama/GGUF Integration]] for implementation details.
 
 ---
 
@@ -150,7 +150,7 @@ int request_irq(unsigned int irq, irq_handler_t handler, ...) {
 
 Ping host from EMBODIOS using VirtIO net. Load model from NVMe SSD.
 
-See [[linux-drivers|Pillar 2: Linux Driver Compatibility]] for detailed implementation guide.
+See [[Pillar-2:-Linux-Driver-Compatibility|Pillar 2: Linux Driver Compatibility]] for detailed implementation guide.
 
 ---
 
@@ -231,7 +231,7 @@ Target: **85 tok/s** (very achievable)
 
 Achieve 85+ tokens/sec on TinyLlama-1.1B Q4_K_M with ±0.5ms jitter.
 
-See [[performance-architecture|Pillar 3: Performance Optimization]] for detailed optimization guide.
+See [[Pillar-3:-Performance-Optimization|Pillar 3: Performance Optimization]] for detailed optimization guide.
 
 ---
 
@@ -326,9 +326,9 @@ Each pillar continues to evolve:
 
 ## Links
 
-- [[executive-summary|Executive Summary]] | [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]
-- [[roadmap|Development Roadmap]]
-- [[index|↑ Back to Index]]
+- [[Executive-Summary|Executive Summary]] | [[Pillar-1:-Ollama-GGUF-Integration|Pillar 1: Ollama/GGUF Integration]]
+- [[Development-Roadmap|Development Roadmap]]
+- [[Home|↑ Back to Index]]
 
 ---
 

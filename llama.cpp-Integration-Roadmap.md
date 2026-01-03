@@ -969,9 +969,9 @@ Phase 6: Validation
 
 ## Links
 
-- [[ollama-gguf|← GGUF Integration]] | [[three-pillars|Three Pillars →]]
-- [[github-issues-roadmap|GitHub Issues Roadmap]]
-- [[index|↑ Back to Index]]
+- [[Pillar-1:-Ollama-GGUF-Integration|← GGUF Integration]] | [[Three-Strategic-Pillars|Three Pillars →]]
+- [[Home|GitHub Issues Roadmap]]
+- [[Home|↑ Back to Index]]
 
 ---
 

@@ -884,8 +884,8 @@ diff ref.txt embodios.txt
 
 ## Links
 
-- [[linux-drivers|Pillar 2: Linux Driver Compatibility]] | [[three-pillars|Three Strategic Pillars]]
-- [[index|↑ Back to Index]]
+- [[Pillar-2:-Linux-Driver-Compatibility|Pillar 2: Linux Driver Compatibility]] | [[Three-Strategic-Pillars|Three Strategic Pillars]]
+- [[Home|↑ Back to Index]]
 
 ---
 

@@ -964,8 +964,8 @@ def test_network_ping():
 
 ## Links
 
-- [[three-pillars|Three Strategic Pillars]] | [[performance-architecture|Pillar 3: Performance Optimization]]
-- [[index|↑ Back to Index]]
+- [[Three-Strategic-Pillars|Three Strategic Pillars]] | [[Pillar-3:-Performance-Optimization|Pillar 3: Performance Optimization]]
+- [[Home|↑ Back to Index]]
 
 ---
 

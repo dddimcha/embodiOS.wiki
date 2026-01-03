@@ -650,9 +650,9 @@ kernel/
 
 ## Links
 
-- [[three-pillars|Three Strategic Pillars]]
-- [[linux-drivers|Pillar 2: Linux Driver Compatibility]] **[Network Drivers Required]**
-- [[index|↑ Back to Index]]
+- [[Three-Strategic-Pillars|Three Strategic Pillars]]
+- [[Pillar-2:-Linux-Driver-Compatibility|Pillar 2: Linux Driver Compatibility]] **[Network Drivers Required]**
+- [[Home|↑ Back to Index]]
 
 ---
 

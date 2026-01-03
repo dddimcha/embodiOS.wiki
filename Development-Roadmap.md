@@ -7,9 +7,9 @@
 
 Three parallel workstreams converging to production:
 
-1. **[[ollama-gguf|Pillar 1: Ollama/GGUF Integration]]**
-2. **[[linux-drivers|Pillar 2: Linux Driver Compatibility]]**
-3. **[[performance-architecture|Pillar 3: Performance Optimization]]**
+1. **[[Pillar-1:-Ollama-GGUF-Integration|Pillar 1: Ollama/GGUF Integration]]**
+2. **[[Pillar-2:-Linux-Driver-Compatibility|Pillar 2: Linux Driver Compatibility]]**
+3. **[[Pillar-3:-Performance-Optimization|Pillar 3: Performance Optimization]]**
 
 ---
 
@@ -255,9 +255,9 @@ Chapter 3:
 
 ## Links
 
-- [[executive-summary|Executive Summary]]
-- [[three-pillars|Three Strategic Pillars]]
-- [[index|↑ Back to Index]]
+- [[Executive-Summary|Executive Summary]]
+- [[Three-Strategic-Pillars|Three Strategic Pillars]]
+- [[Home|↑ Back to Index]]
 
 ---
 
