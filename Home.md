@@ -151,6 +151,24 @@ See [[Development-Roadmap]] for complete breakdown.
 
 ---
 
+## Documentation
+
+**Getting Started:**
+- [[Getting-Started]] - Quick start guide
+- [[API-Reference]] - API documentation
+- [[Modelfile-Reference]] - Model configuration
+- [[Hardware-Requirements]] - Supported hardware
+
+**Technical Deep Dives:**
+- [[Architecture-Overview]] - System architecture
+- [[Architecture-Comparison]] - Comparison with other systems
+- [[Bare-Metal-Deployment]] - Deployment guide
+- [[Performance-Benchmarks]] - Benchmark results
+- [[Quantized-Integer-Inference]] - Integer-only AI inference
+- [[Project-Structure]] - Codebase layout
+
+---
+
 ## Quick Links
 
 - **GitHub:** [EMBODIOS Repository](https://github.com/dddimcha/embodiOS)
