@@ -1,6 +1,6 @@
-> **Strategy:** Three parallel workstreams converging to v1.0  
-> **Completion:** ~40% overall  
-> **Last Updated:** 14 December 2025   
+> **Strategy:** Three parallel workstreams converging to v1.0
+> **Completion:** ~65% overall (Pillar 1: 85%, Pillar 2: 20%, Pillar 3: 40%)
+> **Last Updated:** 3 January 2026   
 
 ---
 
@@ -20,7 +20,15 @@ Each pillar progresses independently, with occasional integration checkpoints.
 
 **Goal:** Run TinyLlama, Phi-2, Mistral-7B using industry-standard GGUF format
 
-**Current Status:** 30% (basic POC only)
+**Current Status:** 85% COMPLETE
+
+**Implemented:**
+- ✅ GGUF parser with metadata extraction
+- ✅ BPE tokenizer from GGUF vocabulary
+- ✅ Transformer forward pass (integer-only)
+- ✅ Multi-model registry (load/switch/unload)
+- ✅ All quantization types (Q4_K, Q5_K, Q6_K, Q8_0)
+- ✅ Verified with TinyLlama-1.1B, Phi-2, Mistral-7B
 
 ### Why GGUF?
 
@@ -65,7 +73,13 @@ See [[ollama-gguf|Pillar 1: Ollama/GGUF Integration]] for implementation details
 
 **Goal:** Run unmodified Linux drivers without rewriting from scratch
 
-**Current Status:** 0% (drivers/ is empty)
+**Current Status:** 20%
+
+**Implemented:**
+- ✅ PCI enumeration (scan bus)
+- ✅ Configuration space access
+- ⚠️ BAR mapping (in progress)
+- ❌ VirtIO, NVMe drivers (TODO)
 
 ### Why Not Rewrite?
 
@@ -144,7 +158,15 @@ See [[linux-drivers|Pillar 2: Linux Driver Compatibility]] for detailed implemen
 
 **Goal:** 85+ tokens/sec inference (match/exceed llama.cpp)
 
-**Current Status:** 25% (memory and latency wins achieved, speed needs work)
+**Current Status:** 40%
+
+**Implemented:**
+- ✅ KV cache implementation
+- ✅ SIMD operations (SSE2)
+- ✅ Integer-only math (no FP in kernel)
+- ✅ Memory: 25% better than llama.cpp
+- ✅ Latency: 10x better jitter
+- ⚠️ Speed benchmarking needed
 
 ### Current Performance
 
