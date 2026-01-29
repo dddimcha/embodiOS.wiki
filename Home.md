@@ -1,8 +1,8 @@
 # EMBODIOS Wiki
 
 > **Bare-Metal AI Operating System**
-> **Current Status:** 65% complete (AI Runtime: 85%)
-> **Last Updated:** 3 January 2026
+> **Current Status:** 75% complete (AI Runtime: 90%)
+> **Last Updated:** 29 January 2026
 
 ---
 
@@ -18,18 +18,21 @@ EMBODIOS is the world's first **bare-metal AI operating system** - where the AI 
 
 | Component | Status | Completion |
 |-----------|--------|------------|
-| **Kernel Foundation** | Memory management, boot process, I/O | 80% |
-| **AI Runtime** | GGUF parser, BPE tokenizer, transformer, model registry | 85% |
-| **Drivers** | PCI enumeration done (needs VirtIO, NVMe) | 20% |
-| **Performance** | SIMD ops implemented, needs benchmarking | 40% |
-| **Overall** | Foundation complete, AI runtime working | 65% |
+| **Kernel Foundation** | Memory, boot, interrupts, DMA | 85% |
+| **AI Runtime** | GGUF, BPE, streaming inference, quantization | 90% |
+| **Drivers** | NVMe, VirtIO, e1000e, PCI, TCP/IP | 60% |
+| **Performance** | SIMD, fixed-point, parallel inference | 50% |
+| **Overall** | Core complete, drivers expanding | **75%** |
 
 ### Recent Achievements (January 2026)
 
-- ✅ **GGUF Parser:** Full support for TinyLlama, Phi-2, Mistral-7B
+- ✅ **Production ISO Builder:** `scripts/create_iso.sh` with GRUB boot menu
+- ✅ **Chat Command:** Simple `chat <message>` with auto-initialization
+- ✅ **Streaming Inference:** Memory-efficient with parallel workers
+- ✅ **Q4_K NEON SIMD:** Fused matmul for ARM64
+- ✅ **Stability Tests:** 1h-72h automated long-running tests
+- ✅ **GGUF Parser:** Full support for TinyLlama, Phi-2, SmolLM, Mistral-7B
 - ✅ **BPE Tokenizer:** Proper tokenization from GGUF vocabulary
-- ✅ **Multi-Model Registry:** Load, switch, unload up to 8 models
-- ✅ **Transformer Inference:** Integer-only forward pass
 - ✅ **All Quantization Types:** Q4_K, Q5_K, Q6_K, Q8_0
 
 ---
@@ -68,10 +71,10 @@ EMBODIOS is the world's first **bare-metal AI operating system** - where the AI 
 - ✅ <1 second boot time
 
 **Deliverables:**
-- ⚠️ Production ISO with manifest system
-- ⚠️ Complete documentation
-- ✅ Example models supported
-- ⚠️ Works in QEMU and real hardware
+- ✅ Production ISO with manifest system (`scripts/create_iso.sh`)
+- ✅ Documentation in GitHub Wiki
+- ✅ Example models supported (SmolLM, TinyLlama, Phi-2)
+- ✅ Works in QEMU (real hardware testing in progress)
 
 ---
 
@@ -192,6 +195,6 @@ What started as "that's crazy" is now a production roadmap.
 
 ---
 
-**Last Updated:** 3 January 2026
-**Project Status:** 65% complete, AI runtime 85% done
-**Next Milestone:** VirtIO drivers + Performance benchmarking + Real hardware testing
+**Last Updated:** 29 January 2026
+**Project Status:** 75% complete, AI runtime 90% done
+**Next Milestone:** Real hardware testing + Performance benchmarking vs llama.cpp
