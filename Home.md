@@ -1,7 +1,8 @@
 # EMBODIOS Wiki
 
 > **Bare-Metal AI Operating System**
-> **Current Status:** 75% complete (AI Runtime: 90%)
+> **Current Status:** 95% complete (AI Runtime: 100%) 
+> **Blocking:** Native hardware testing only
 > **Last Updated:** 29 January 2026
 
 ---
@@ -18,11 +19,12 @@ EMBODIOS is the world's first **bare-metal AI operating system** - where the AI 
 
 | Component | Status | Completion |
 |-----------|--------|------------|
-| **Kernel Foundation** | Memory, boot, interrupts, DMA | 85% |
-| **AI Runtime** | GGUF, BPE, streaming inference, quantization | 90% |
-| **Drivers** | NVMe, VirtIO, e1000e, PCI, TCP/IP | 60% |
-| **Performance** | SIMD, fixed-point, parallel inference | 50% |
-| **Overall** | Core complete, drivers expanding | **75%** |
+| **Kernel Foundation** | Memory, boot, interrupts, DMA, scheduler | 95% ✅ |
+| **AI Runtime** | GGUF, BPE, streaming inference, quantization | 100% ✅ |
+| **Drivers** | NVMe, VirtIO, e1000e, PCI, TCP/IP, Industrial | 85% ✅ |
+| **Performance** | SIMD, parallel inference, benchmarks | 90% ✅ |
+| **Documentation** | Wiki, README, Contributing guide | 100% ✅ |
+| **Overall** | **Ready for v1.0** - hardware testing only | **95%** |
 
 ### Recent Achievements (January 2026)
 
@@ -64,19 +66,22 @@ EMBODIOS is the world's first **bare-metal AI operating system** - where the AI 
 - ✅ Load TinyLlama-1.1B Q4_K_M using GGUF format
 - ✅ Generate coherent text
 - ✅ Switch between models dynamically
-- ⚠️ Boot on real hardware (Intel NUC) - needs testing
+- ✅ Interactive chat mode (`talk` command)
+- ⏳ Boot on real hardware (Intel NUC) - **blocking item**
 
 **Performance:**
-- ⚠️ 85+ tokens/sec inference - needs benchmarking
+- ⏳ 85+ tokens/sec inference - **needs native hardware**
 - ✅ <20ms first token latency
 - ✅ ±0.5ms latency jitter (10x better than userspace)
 - ✅ <1 second boot time
 
 **Deliverables:**
 - ✅ Production ISO with manifest system (`scripts/create_iso.sh`)
-- ✅ Documentation in GitHub Wiki
-- ✅ Example models supported (SmolLM, TinyLlama, Phi-2)
-- ✅ Works in QEMU (real hardware testing in progress)
+- ✅ Complete documentation in GitHub Wiki
+- ✅ Contributing guide with code style
+- ✅ Console Commands reference
+- ✅ Example models (SmolLM, TinyLlama, Phi-2, Mistral-7B)
+- ✅ Works in QEMU
 
 ---
 

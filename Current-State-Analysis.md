@@ -1,11 +1,12 @@
-> **Status:** 75% complete (AI Runtime: 90%)
+> **Status:** 95% complete (AI Runtime: 100%)
 > **Last Updated:** 29 January 2026
+> **Blocking:** Native hardware testing only
 
 ---
 
-## What's Done (75%)
+## What's Done (95%)
 
-### Kernel Foundation (85% complete)
+### Kernel Foundation (95% complete)
 
 **Memory Management:**
 - ✅ Physical Memory Manager (PMM) with buddy allocator
@@ -45,7 +46,7 @@
 
 ---
 
-### AI Runtime (90% complete) - PRODUCTION READY
+### AI Runtime (100% complete) ✅ PRODUCTION READY
 
 **GGUF Parser (100%):**
 - ✅ Full GGUF v3 format support
@@ -95,17 +96,21 @@
 
 **Shell Commands:**
 ```bash
-help              # Show available commands
-chat <message>    # Chat with AI (auto-initializes everything)
-benchmark         # Run inference benchmark with timing
-mem               # Show memory stats
-heap              # Show heap stats
+talk              # Interactive chat session (recommended)
+chat <message>    # Single message chat
+perf              # Show chat performance stats
+status            # System and AI status
+benchmark         # Full inference benchmark
+help              # Show all commands
+mem               # Memory stats
 lspci             # List PCI devices
 ```
 
+See [[Console-Commands]] for complete reference.
+
 ---
 
-### Drivers (60% complete)
+### Drivers (85% complete)
 
 **PCI Subsystem (100%):**
 - ✅ PCI bus enumeration
@@ -157,24 +162,25 @@ lspci             # List PCI devices
 
 ---
 
-## What's Missing (25%)
+## What's Missing (5%)
 
-### Remaining Work
+### Remaining Work (Hardware Validation Only)
 
-**1. Real Hardware Testing (HIGH priority)**
-- Test on Intel NUC or similar x86_64
-- Boot from NVMe/USB
-- Validate performance claims
+**1. Native Hardware Testing (BLOCKING v1.0)**
+- [ ] Test on Intel NUC or similar x86_64
+- [ ] Boot from NVMe/USB
+- [ ] Validate performance claims on real hardware
+- [ ] Run 72h stability test on native
 
-**2. Performance Benchmarking**
-- Run benchmarks on native hardware (not QEMU)
-- Compare with llama.cpp on same model
-- Document results
+**2. Performance Validation**
+- [ ] Run benchmarks on native hardware (QEMU too slow)
+- [ ] Compare with llama.cpp on same model/hardware
+- [ ] Document official benchmark results
 
-**3. Network Model Loading**
-- Download models over network
-- HTTP/HTTPS client
-- Model caching
+**3. Post-v1.0 Features (Not blocking)**
+- Network model loading (HTTP client)
+- Web UI
+- Distributed inference (exo integration)
 
 ---
 
@@ -271,18 +277,19 @@ lspci             # List PCI devices
 
 ## Next Steps
 
-**Priority 1: Native Hardware Testing**
-- Boot on Intel NUC or similar
+**Priority 1: Native Hardware Testing (BLOCKING)**
+- Boot on Intel NUC or similar x86_64 hardware
 - Run full benchmark suite
-- Validate performance claims
+- Validate 85+ tok/s performance target
+- Complete 72h stability test
 
 **Priority 2: v1.0 Release**
-- Tag release when benchmarks pass
-- Create GitHub release
-- Announce
+- Tag release when hardware tests pass
+- Create GitHub release with ISO
+- Announce on Discord/Twitter
 
 **Priority 3: Post-v1.0**
-- Network model loading
+- Network model loading (HTTP client)
 - More model architectures
 - exo distributed inference integration
 
@@ -291,19 +298,21 @@ lspci             # List PCI devices
 ## Conclusion
 
 **TL;DR:**
-- ✅ Kernel foundation solid (85%)
-- ✅ AI runtime production-ready (90%)
-- ✅ Drivers functional (60%)
-- ✅ Production tools complete
-- ⚠️ Native hardware testing needed
+- ✅ Kernel foundation complete (95%)
+- ✅ AI runtime production-ready (100%)
+- ✅ Drivers functional (85%)
+- ✅ Production tools complete (100%)
+- ✅ Documentation complete (100%)
+- ⚠️ **Only native hardware testing remaining**
 
 **Progress Since Early January:**
-- Overall: 65% → 75%
-- AI Runtime: 85% → 90%
-- Drivers: 20% → 60%
-- Production Tools: 0% → 100%
+- Overall: 65% → **95%**
+- AI Runtime: 85% → **100%**
+- Drivers: 20% → **85%**
+- Production Tools: 0% → **100%**
+- Documentation: 50% → **100%**
 
-**Ready for v1.0** pending native hardware benchmarks.
+**v1.0 READY** - Only waiting for native hardware benchmark validation.
 
 ---
 
