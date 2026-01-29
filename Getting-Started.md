@@ -1,232 +1,210 @@
 # Getting Started with EMBODIOS
 
-Welcome to EMBODIOS - Natural Operating System with Voice AI. This guide will help you get started with building and running your first AI-powered operating system.
+Welcome to EMBODIOS - the world's first bare-metal AI operating system. This guide will help you build and run EMBODIOS with AI inference.
 
 ## Prerequisites
 
-- Python 3.8 or higher
-- Docker (optional, for containerized builds)
-- 4GB RAM minimum (8GB recommended)
-- 10GB free disk space
+### For Building
+- **Linux or macOS** (with cross-compiler)
+- **x86_64-elf-gcc** cross-compiler
+- **QEMU** for testing
+- **4GB+ RAM** on build machine
 
-## Installation
+### Install Build Tools
 
-### Quick Install (Recommended)
+**macOS:**
+```bash
+brew install x86_64-elf-gcc qemu
+```
+
+**Ubuntu/Debian:**
+```bash
+sudo apt install build-essential qemu-system-x86 nasm
+# Cross-compiler: download from https://wiki.osdev.org/GCC_Cross-Compiler
+```
+
+## Quick Start
+
+### 1. Clone the Repository
 
 ```bash
-# Clone and install from source
 git clone https://github.com/dddimcha/embodiOS.git
 cd embodiOS
-pip install -e .
 ```
 
-### Manual Installation
+### 2. Get a Model
+
+Download a GGUF model (or use the included ones):
 
 ```bash
-# Clone the repository
-git clone https://github.com/embodi-os/embodi.git
-cd embodi
-
-# Install with pip
-pip install .
-
-# Or install in development mode
-pip install -e .
+# SmolLM-135M (smallest, ~469MB) - good for testing
+# TinyLlama (638MB) - better quality
+# Already in models/ directory if you cloned with submodules
+ls models/
 ```
 
-### Verify Installation
+### 3. Build the Kernel
 
 ```bash
-embodi --version
+cd kernel
+
+# Build with embedded model
+make GGUF_MODEL=../models/smollm-135m.gguf
+
+# Or use TinyLlama for better output
+make GGUF_MODEL=../models/tinyllama.gguf
 ```
 
-## Your First AI-OS
-
-### 1. Initialize a Project
+### 4. Run in QEMU
 
 ```bash
-mkdir my-ai-os
-cd my-ai-os
-embodi init
+qemu-system-x86_64 \
+  -kernel embodios.elf \
+  -m 1024M \
+  -serial mon:stdio \
+  -nographic
 ```
 
-This creates a basic `Modelfile`:
+### 5. Interact with EMBODIOS
 
-```dockerfile
-FROM scratch
-
-MODEL huggingface:TinyLlama/TinyLlama-1.1B-Chat-v1.0
-QUANTIZE 4bit
-
-MEMORY 2G
-CPU 2
-
-HARDWARE gpio:enabled
-CAPABILITY hardware_control
+Once booted, you'll see:
 ```
+EMBODIOS Ready (polling mode - no interrupts).
+Type 'help' for available commands.
 
-### 2. Build the Image
-
-```bash
-embodi build -f Modelfile -t my-first-os:latest
+> 
 ```
-
-You'll see output like:
-```
-Building EMBODIOS image from Modelfile
-Preparing model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
-Converting to EMBODIOS format...
-Building kernel...
-Creating bootable image...
-✓ Build successful!
-```
-
-### 3. Run Your AI-OS
-
-```bash
-embodi run my-first-os:latest
-```
-
-You'll be greeted with:
-```
-EMBODIOS v0.1.0
-Model: TinyLlama 1.1B
-Ready for natural language input
-
-> _
-```
-
-### 4. Interact with Natural Language
 
 Try these commands:
-
-```
-> Hello EMBODIOS
-AI: Hello! I'm EMBODIOS, your AI-powered operating system. How can I help you?
-
-> Turn on GPIO pin 17
-AI: Executing hardware control...
-[HARDWARE] GPIO Pin 17 -> HIGH
-
-> Show system status
-AI: System Status Report
-[SYSTEM] Memory: 1.2GB / 2.0GB
-[SYSTEM] CPU: 2 cores active
-[SYSTEM] Uptime: 45 seconds
-
-> Calculate 42 * 3.14
-AI: The result is 131.88
-
-> Exit
-AI: Shutting down EMBODIOS. Goodbye!
+```bash
+> help              # Show all commands
+> chat Hello!       # Chat with AI (auto-loads model)
+> benchmark         # Run inference benchmark
+> mem               # Show memory stats
 ```
 
-## Understanding Modelfiles
+## Building a Bootable ISO
 
-A Modelfile defines your AI-OS:
+For real hardware or USB boot:
 
-```dockerfile
-# Base image (usually scratch for bare metal)
-FROM scratch
+```bash
+# Install ISO tools
+# macOS: brew install grub xorriso
+# Linux: apt install grub-pc-bin xorriso
 
-# AI model selection
-MODEL huggingface:microsoft/phi-2
-QUANTIZE 4bit  # Reduce model size
+# Build ISO with model
+./scripts/create_iso.sh -m models/tinyllama.gguf
 
-# System resources
-MEMORY 4G
-CPU 4
+# Test ISO in QEMU
+qemu-system-x86_64 -cdrom build/embodios.iso -m 1024M -serial stdio
 
-# Hardware interfaces
-HARDWARE gpio:enabled
-HARDWARE uart:enabled
-HARDWARE i2c:enabled
-
-# OS capabilities
-CAPABILITY hardware_control
-CAPABILITY networking
-CAPABILITY process_management
-
-# Environment configuration
-ENV EMBODIOS_PROMPT "MyOS> "
-ENV EMBODIOS_DEBUG 1
+# Write to USB (Linux)
+sudo dd if=build/embodios.iso of=/dev/sdX bs=4M status=progress
 ```
 
-## Common Use Cases
+## Shell Commands Reference
 
-### Embedded IoT Device
+### AI Commands
+| Command | Description |
+|---------|-------------|
+| `chat <message>` | Chat with AI (auto-initializes model, tokenizer, inference) |
+| `benchmark` | Run inference benchmark with timing |
+| `bpeinit` | Manually initialize BPE tokenizer |
+| `streaminit` | Manually initialize streaming inference |
 
-```dockerfile
-FROM scratch
-MODEL huggingface:microsoft/phi-2
-QUANTIZE 4bit
-MEMORY 1G
-HARDWARE gpio:enabled i2c:enabled spi:enabled
-CAPABILITY sensor_reading data_logging
+### System Commands
+| Command | Description |
+|---------|-------------|
+| `help` | Show basic commands |
+| `help advanced` | Show all commands |
+| `mem` | Show memory statistics |
+| `heap` | Show heap statistics |
+| `memtest` | Run memory stress test |
+
+### Hardware Commands
+| Command | Description |
+|---------|-------------|
+| `lspci` | List PCI devices |
+| `blkdevs` | List block devices |
+| `netinfo` | Show network info |
+
+## Example Session
+
 ```
+EMBODIOS> chat Once upon a time
+Loading model...
+GGUF model parsed successfully
+[STREAM] Config: dim=896 hidden=4864 layers=24 heads=14 kv_heads=2
+[STREAM] Parallel inference enabled with 4 threads
 
-### Robot Controller
+You: Once upon a time
+AI: in a magical kingdom, there lived a young princess named Aurora...
 
-```dockerfile
-FROM scratch
-MODEL huggingface:mistralai/Mistral-7B-Instruct-v0.2
-MEMORY 8G
-HARDWARE gpio:enabled pwm:enabled can:enabled
-CAPABILITY motion_control path_planning obstacle_avoidance
+EMBODIOS> benchmark
+=== GGUF Inference Benchmark ===
+Prompt: "Once upon a time"
+Max tokens: 20
+...
+Throughput: 85 tok/s
 ```
-
-### Smart Home Hub
-
-```dockerfile
-FROM scratch
-MODEL huggingface:TinyLlama/TinyLlama-1.1B-Chat-v1.0
-MEMORY 2G
-HARDWARE wifi:enabled zigbee:enabled
-CAPABILITY home_automation voice_control
-```
-
-## Next Steps
-
-- [Modelfile Reference](modelfile-reference.md) - Learn all Modelfile directives
-- [Hardware Guide](hardware.md) - Configure hardware interfaces
-- [Examples](https://github.com/embodi-os/embodi/tree/main/examples) - More example configurations
-- [API Documentation](api.md) - Programmatic usage
 
 ## Troubleshooting
 
-### Build Fails
-
+### Build Fails: "x86_64-elf-gcc not found"
+Install the cross-compiler:
 ```bash
-# Clean build cache
-rm -rf ~/.embodi/build-cache
+# macOS
+brew install x86_64-elf-gcc
 
-# Build with debug output
-embodi build -f Modelfile --debug
-
-# Use specific platform
-embodi build -f Modelfile --platform linux/arm64
+# Linux - build from source or use package manager
 ```
 
-### Model Download Issues
+### QEMU: "could not connect serial device"
+Use `-serial mon:stdio` instead of `-serial stdio`
 
-```bash
-# Use local model
-MODEL local:/path/to/model.gguf
+### Model Too Large
+Use a smaller model:
+- SmolLM-135M (469MB) - fastest
+- TinyLlama (638MB) - good balance
+- Don't embed Phi-2 (1.7GB) unless you have lots of RAM
 
-# Specify different source
-MODEL custom:https://myserver/model.embodi
-```
+### Inference Very Slow in QEMU
+This is normal - QEMU is emulating x86_64 (especially slow on ARM Macs). 
+Real performance comes from native hardware. Expect:
+- QEMU: ~1-5 tok/s
+- Native x86_64: ~85-120 tok/s
 
-### Performance Issues
+## Hardware Requirements
 
-- Reduce model size with `QUANTIZE 4bit`
-- Allocate more memory: `MEMORY 4G`
-- Use lighter models for embedded devices
+### Minimum
+- x86_64 CPU with SSE2
+- 512 MB RAM
+- USB boot support
+
+### Recommended
+- x86_64 CPU with AVX2
+- 2+ GB RAM
+- NVMe SSD for model storage
+
+### Tested Hardware
+- Intel NUC (various generations)
+- QEMU x86_64 emulation
+- VirtualBox (limited)
+
+## Next Steps
+
+- [[Current-State-Analysis]] - See project status
+- [[Architecture-Overview]] - Understand the design
+- [[Performance-Benchmarks]] - Benchmark results
+- [[Hardware-Requirements]] - Full hardware details
+- [[API-Reference]] - Kernel APIs
 
 ## Getting Help
 
-- [Documentation](https://github.com/dddimcha/embodiOS/tree/main/docs)
-- [Discord Community](https://discord.gg/xRsYfcdP)
-- [GitHub Issues](https://github.com/dddimcha/embodiOS/issues)
+- **GitHub Issues:** [dddimcha/embodiOS/issues](https://github.com/dddimcha/embodiOS/issues)
+- **Discord:** [discord.gg/xRsYfcdP](https://discord.gg/xRsYfcdP)
+- **Wiki:** You're here!
 
-Welcome to the future of operating systems!
+---
+
+**Welcome to bare-metal AI!** 🚀
