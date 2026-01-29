@@ -143,6 +143,8 @@ See [[Development-Roadmap]] for complete breakdown.
 
 ## Contributing
 
+**Full guide:** [[Contributing]] - Code style, PR process, testing
+
 **Choose Your Pillar:**
 - **Kernel hacker?** → [[Pillar-2:-Linux-Driver-Compatibility]]
 - **AI researcher?** → [[Pillar-1:-Ollama-GGUF-Integration]]
@@ -151,7 +153,7 @@ See [[Development-Roadmap]] for complete breakdown.
 **Getting Started:**
 1. Read the [[Executive-Summary]]
 2. Check [[Current-State-Analysis]] for what's done
-3. Review [[Three-Strategic-Pillars]] strategy
+3. Review [[Contributing]] guide
 4. Pick a task from [[Development-Roadmap]]
 
 ---
