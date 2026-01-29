@@ -75,12 +75,30 @@ Type 'help' for available commands.
 > 
 ```
 
-Try these commands:
+**Start chatting immediately:**
+```bash
+> talk              # Enter interactive chat mode (recommended!)
+```
+
+This opens a dedicated chat session:
+```
+You> Hello, how are you?
+AI>  Hello! I'm doing well. How can I help you today?
+
+You> perf           # Check performance inline
+ [Session: 1 msgs, 15 tokens, 127 tok/s avg]
+
+You> exit           # Leave chat mode
+```
+
+**Other useful commands:**
 ```bash
 > help              # Show all commands
-> chat Hello!       # Chat with AI (auto-loads model)
-> benchmark         # Run inference benchmark
-> mem               # Show memory stats
+> help ai           # AI-specific commands
+> chat Hello!       # Single message (for scripting)
+> perf              # Show chat performance stats
+> status            # Check AI readiness
+> benchmark         # Full inference benchmark
 ```
 
 ## Building a Bootable ISO
@@ -104,22 +122,25 @@ sudo dd if=build/embodios.iso of=/dev/sdX bs=4M status=progress
 
 ## Shell Commands Reference
 
-### AI Commands
+### AI Chat Commands
 | Command | Description |
 |---------|-------------|
-| `chat <message>` | Chat with AI (auto-initializes model, tokenizer, inference) |
-| `benchmark` | Run inference benchmark with timing |
-| `bpeinit` | Manually initialize BPE tokenizer |
-| `streaminit` | Manually initialize streaming inference |
+| `talk` | **Interactive chat mode** - continuous conversation loop |
+| `chat <message>` | Single message chat (for scripting) |
+| `perf` | Show chat performance statistics |
+| `status` | Show AI model and system status |
+| `benchmark` | Run full inference benchmark |
 
 ### System Commands
 | Command | Description |
 |---------|-------------|
 | `help` | Show basic commands |
-| `help advanced` | Show all commands |
+| `help ai` | AI-specific commands |
+| `help all` | All available commands |
 | `mem` | Show memory statistics |
-| `heap` | Show heap statistics |
-| `memtest` | Run memory stress test |
+| `clear` / `cls` | Clear screen |
+| `version` | Show kernel version |
+| `reboot` | Reboot system |
 
 ### Hardware Commands
 | Command | Description |
@@ -127,25 +148,48 @@ sudo dd if=build/embodios.iso of=/dev/sdX bs=4M status=progress
 | `lspci` | List PCI devices |
 | `blkdevs` | List block devices |
 | `netinfo` | Show network info |
+| `ping <ip>` | Ping remote host |
+
+> **Full command reference:** [[Console-Commands]]
 
 ## Example Session
 
 ```
-EMBODIOS> chat Once upon a time
-Loading model...
-GGUF model parsed successfully
-[STREAM] Config: dim=896 hidden=4864 layers=24 heads=14 kv_heads=2
-[STREAM] Parallel inference enabled with 4 threads
+> talk
+ ╔════════════════════════════════════════╗
+ ║         EMBODIOS Chat Mode             ║
+ ╚════════════════════════════════════════╝
 
-You: Once upon a time
-AI: in a magical kingdom, there lived a young princess named Aurora...
+ Loading model (468 MB)... done.
+ Initializing tokenizer... done.
+ Initializing inference engine... done.
 
-EMBODIOS> benchmark
-=== GGUF Inference Benchmark ===
-Prompt: "Once upon a time"
-Max tokens: 20
-...
-Throughput: 85 tok/s
+ Ready! Start chatting.
+
+You> Once upon a time
+
+AI>  Once upon a time, in a magical kingdom far away, there lived a young 
+     princess named Aurora who loved to explore the enchanted forest...
+
+You> perf
+ [Session: 1 msgs, 28 tokens, 127 tok/s avg]
+
+You> exit
+ ────────────────────────────────────────
+ Session ended.
+ Messages: 1 | Tokens: 28 | Time: 220 ms
+ ────────────────────────────────────────
+
+> perf
+ ╔════════════════════════════════════════╗
+ ║        Chat Performance Stats          ║
+ ╚════════════════════════════════════════╝
+
+ [Last Message]
+   Prompt tokens:     5
+   Generated tokens:  28
+   Total time:        220 ms
+   Throughput:        127 tok/s
 ```
 
 ## Troubleshooting

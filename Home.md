@@ -26,8 +26,10 @@ EMBODIOS is the world's first **bare-metal AI operating system** - where the AI 
 
 ### Recent Achievements (January 2026)
 
+- ✅ **Interactive Chat Mode:** `talk` command for dedicated conversation sessions
+- ✅ **Performance Stats:** Separate `perf` command for timing metrics
+- ✅ **Console UX:** Polished help system, status display, typo suggestions
 - ✅ **Production ISO Builder:** `scripts/create_iso.sh` with GRUB boot menu
-- ✅ **Chat Command:** Simple `chat <message>` with auto-initialization
 - ✅ **Streaming Inference:** Memory-efficient with parallel workers
 - ✅ **Q4_K NEON SIMD:** Fused matmul for ARM64
 - ✅ **Stability Tests:** 1h-72h automated long-running tests
@@ -158,6 +160,7 @@ See [[Development-Roadmap]] for complete breakdown.
 
 **Getting Started:**
 - [[Getting-Started]] - Quick start guide
+- [[Console-Commands]] - **Complete command reference**
 - [[API-Reference]] - API documentation
 - [[Modelfile-Reference]] - Model configuration
 - [[Hardware-Requirements]] - Supported hardware
